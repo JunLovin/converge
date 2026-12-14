@@ -1,0 +1,27 @@
+name: Bug report
+description: Replicas diverged, the simulator failed, or the demo misbehaved
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Failing seed
+      description: If the simulator failed, the seed it printed. `pnpm sim --seed <n>` replays it.
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The trace from `pnpm sim --seed <n>`, an error message or a screenshot of the demo.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Node 24.16, macOS 15 / Firefox 150
