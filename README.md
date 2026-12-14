@@ -66,12 +66,12 @@ Node 24 runs the TypeScript sources directly. `tsc` only produces the JavaScript
 
 ## Project layout
 
-| Path | Contents |
-|---|---|
-| `src/replica.ts` | The replica: operations, registers, version vectors and the sync protocol. |
+| Path                | Contents                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `src/replica.ts`    | The replica: operations, registers, version vectors and the sync protocol.           |
 | `src/simulation.ts` | Seeded random numbers, a virtual-time scheduler, a lossy network and the simulation. |
-| `src/cli.ts` | `pnpm sim`: runs many seeds or replays one. |
-| `demo/` | The demo page, which runs the same replicas and network in real time. |
+| `src/cli.ts`        | `pnpm sim`: runs many seeds or replays one.                                          |
+| `demo/`             | The demo page, which runs the same replicas and network in real time.                |
 
 ## Limitations
 
