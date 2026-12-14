@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>converge: local-first sync demo</title>
+    <meta name="description" content="Three replicas of a task list syncing over a network you control." />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="demo/main.js"></script>
+  </head>
+  <body>
+    <header class="intro">
+      <h1>converge</h1>
+      <p>
+        Three copies of the same task list, syncing over a network you control. Take a device offline, edit the same
+        task on two of them, then bring it back.
+      </p>
+      <a href="https://github.com/JunLovin/converge">Source on GitHub</a>
+    </header>
+
+    <section class="controls" aria-label="Network conditions">
+      <label>
+        <span>Latency <output id="latency-value"></output></span>
+        <input id="latency" type="range" min="0" max="2000" step="50" value="400" />
+      </label>
+      <label>
+        <span>Packet loss <output id="loss-value"></output></span>
+        <input id="loss" type="range" min="0" max="60" step="5" value="15" />
+      </label>
+      <p id="agreement" role="status"></p>
+    </section>
+
+    <main id="devices"></main>
+
+    <section class="simulation">
+      <h2>Deterministic simulation</h2>
+      <p>
+        Each seed builds three replicas on a simulated network with its own latency, loss and duplication, makes 120
+        random edits while devices drop offline, heals the network and checks that every replica ends with the same
+        list. The same seed always produces the same run.
+      </p>
+      <button id="simulate" type="button">Run 1,000 seeds</button>
+      <p id="simulation-result" role="status"></p>
+    </section>
+
+    <template id="device-template">
+      <article class="device">
+        <header>
+          <h2>Device</h2>
+          <label class="online"><input type="checkbox" checked /> Online</label>
+        </header>
+        <p class="sync"></p>
+        <form class="add">
+          <input name="title" placeholder="Add a task" autocomplete="off" maxlength="80" required />
+          <button type="submit">Add</button>
+        </form>
+        <ul class="tasks"></ul>
+      </article>
+    </template>
+
+    <template id="task-template">
+      <li>
+        <input type="checkbox" class="done" aria-label="Done" />
+        <input class="title" aria-label="Title" maxlength="80" />
+        <button type="button" class="up" aria-label="Move up">↑</button>
+        <button type="button" class="down" aria-label="Move down">↓</button>
+        <button type="button" class="remove" aria-label="Remove">×</button>
+      </li>
+    </template>
+  </body>
+</html>
