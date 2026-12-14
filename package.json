@@ -1,0 +1,27 @@
+{
+  "name": "converge",
+  "version": "0.1.0",
+  "description": "A local-first sync engine for a shared task list, tested by deterministic simulation",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JunLovin/converge.git"
+  },
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp demo/index.html demo/style.css dist/",
+    "check": "biome check . && tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "sim": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^24.19.5",
+    "typescript": "7.0.2"
+  }
+}
