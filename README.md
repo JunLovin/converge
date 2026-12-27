@@ -83,6 +83,10 @@ This is a focused engine, not a product. It leaves out:
 - **Unlimited reordering.** Positions are floating-point numbers. After about 50 moves between the same two neighbours they run out of precision, and the order falls back to task ids.
 - **Merging concurrent edits to the same field.** Last-writer-wins keeps one of them. That is fine for a title or a checkbox, but collaborative text editing needs a sequence CRDT instead.
 
+## How it was built
+
+I built converge with [Claude Code](https://claude.com/claude-code). The [simulation](#deterministic-simulation) is how I check that the engine is right.
+
 ## License
 
 [MIT](LICENSE)
